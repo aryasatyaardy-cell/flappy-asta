@@ -8,8 +8,7 @@ Try it [here](https://astaardy.itch.io/asta-jump)
 ## Control
 Do i need to write this down... it's flappy bird bro
 
-`space` to jump
-`left-click` to jump
+`space` or `left-click` to jump
 
 ## ART
 The main character is my amazing artistic face
