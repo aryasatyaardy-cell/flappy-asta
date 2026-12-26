@@ -1,5 +1,5 @@
 # flappy-asta
-My first godot game!
+My first godot game! the longer you go, the closer the chains gonna spawn, also can u reach the ending? 
 
 Try it [here](https://astaardy.itch.io/asta-jump)
 
