@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dyf8vvf1cid7m"]
+
+[ext_resource type="Script" uid="uid://cjaqbkkbg6kaw" path="res://scripts/chain.gd" id="1_1bqh1"]
+[ext_resource type="Texture2D" uid="uid://tp3xxn3b8y4k" path="res://Assets/Chain.png" id="1_wly6q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bqh1"]
+size = Vector2(54, 316)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wly6q"]
+radius = 23.5
+height = 81.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qcini"]
+size = Vector2(10, 220)
+
+[node name="icicles" type="Node2D" unique_id=1083337352]
+position = Vector2(-350, 0)
+rotation = 3.1415927
+script = ExtResource("1_1bqh1")
+
+[node name="BottomIcicle" type="StaticBody2D" parent="." unique_id=1439671636]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomIcicle" unique_id=1205017768]
+rotation = 3.1415927
+texture = ExtResource("1_wly6q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomIcicle" unique_id=748548364]
+position = Vector2(0, -41)
+shape = SubResource("RectangleShape2D_1bqh1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BottomIcicle" unique_id=6494347]
+position = Vector2(2.5, 157.5)
+shape = SubResource("CapsuleShape2D_wly6q")
+
+[node name="TopIcicle" type="StaticBody2D" parent="." unique_id=1326736591]
+position = Vector2(0, 310)
+rotation = 3.1415927
+
+[node name="Sprite2D" type="Sprite2D" parent="TopIcicle" unique_id=382853545]
+rotation = 3.1415927
+texture = ExtResource("1_wly6q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopIcicle" unique_id=594965106]
+position = Vector2(0, -41)
+rotation = 3.1415927
+shape = SubResource("RectangleShape2D_1bqh1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TopIcicle" unique_id=2004175755]
+position = Vector2(2.5, 157.5)
+rotation = 3.1415927
+shape = SubResource("CapsuleShape2D_wly6q")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=726043169]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=1863693098]
+position = Vector2(-4.973799e-14, -0.5)
+shape = SubResource("RectangleShape2D_qcini")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
